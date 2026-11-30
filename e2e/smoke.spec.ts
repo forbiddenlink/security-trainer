@@ -108,7 +108,7 @@ test.describe("Security Trainer smoke tests", () => {
     await expect(nav).toBeHidden();
     await menu.click();
     await nav.getByRole("link", { name: "Scam Survival" }).click();
-    await expect(page).toHaveTitle("Scam Survival · Security Trainer");
+    await expect(page).toHaveTitle("Scam Survival | Security Trainer");
     await expect(nav).toBeHidden();
   });
 

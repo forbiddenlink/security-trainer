@@ -44,6 +44,9 @@ describe("vercel.json routing", () => {
     const paths = [...appSource.matchAll(/path="(\/[^"]*)"/g)].map((m) => m[1]);
     expect(paths.length).toBeGreaterThanOrEqual(10);
     for (const p of paths) expect(sources).toContain(p);
-    for (const r of config.rewrites) expect(r.destination).toBe("/index.html");
+    for (const r of config.rewrites) {
+      // Either the SPA shell or a prerendered per-route page.
+      expect(r.destination).toMatch(/^\/(?:[^:]*\/)?(?::id\/)?index\.html$/);
+    }
   });
 });
