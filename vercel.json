@@ -2,20 +2,22 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
-    { "source": "/modules", "destination": "/index.html" },
+    { "source": "/modules", "destination": "/modules/index.html" },
+    { "source": "/modules/:id(owasp-intro|sql-injection|xss-basics|idor-basics|broken-auth|csrf-attacks|security-misconfig|ssrf-attacks|xxe-attacks|insecure-deserialization|sensitive-data-exposure|clickjacking|jwt-vulnerabilities|business-logic|vulnerable-components|logging-monitoring|command-injection|path-traversal|file-upload|cors-misconfig|session-management|api-security|race-conditions|graphql-security|ai-security|supply-chain-security|container-security|social-engineering|oauth-security|prototype-pollution|subdomain-takeover|websocket-security|incident-response|cloud-security|gdpr-fundamentals|pci-dss-essentials|soc2-awareness|hipaa-basics|phishing-awareness|password-data-hygiene|incident-reporting|safe-browsing-remote)", "destination": "/modules/:id/index.html" },
     { "source": "/modules/:moduleId", "destination": "/index.html" },
     { "source": "/modules/:moduleId/:lessonId", "destination": "/index.html" },
     { "source": "/reset-password", "destination": "/index.html" },
     { "source": "/profile", "destination": "/index.html" },
-    { "source": "/challenge", "destination": "/index.html" },
+    { "source": "/challenge", "destination": "/challenge/index.html" },
     { "source": "/leaderboard", "destination": "/index.html" },
-    { "source": "/paths", "destination": "/index.html" },
+    { "source": "/paths", "destination": "/paths/index.html" },
+    { "source": "/paths/:id(web-fundamentals|api-backend|advanced-threats|security-everyone|compliance-essentials|cloud-infrastructure)", "destination": "/paths/:id/index.html" },
     { "source": "/paths/:pathId", "destination": "/index.html" },
     { "source": "/reviews", "destination": "/index.html" },
-    { "source": "/ctf", "destination": "/index.html" },
-    { "source": "/scam-survival", "destination": "/index.html" },
-    { "source": "/cascading-failure", "destination": "/index.html" },
-    { "source": "/privacy", "destination": "/index.html" }
+    { "source": "/ctf", "destination": "/ctf/index.html" },
+    { "source": "/scam-survival", "destination": "/scam-survival/index.html" },
+    { "source": "/cascading-failure", "destination": "/cascading-failure/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" }
   ],
   "headers": [
     {

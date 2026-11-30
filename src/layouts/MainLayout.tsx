@@ -8,6 +8,7 @@ import { CommandPalette } from "../components/CommandPalette";
 import { RangeMark } from "../components/RangeMark";
 
 import { ROUTE_TITLES } from "../lib/site";
+import { getRouteTitle } from "../seo/routes";
 
 const BASE_TITLE = "Security Trainer";
 
@@ -22,9 +23,12 @@ export const MainLayout: React.FC = () => {
   useEffect(() => {
     const seg = pathname.split("/")[1] ?? "";
     const label = ROUTE_TITLES[seg];
-    document.title = label
-      ? `${label} · ${BASE_TITLE}`
-      : `${BASE_TITLE} | Cyber Security Training`;
+    // Prerendered routes keep the exact title crawlers were served.
+    document.title =
+      getRouteTitle(pathname) ??
+      (label
+        ? `${label} · ${BASE_TITLE}`
+        : `${BASE_TITLE} | Cyber Security Training`);
   }, [pathname]);
 
   return (
