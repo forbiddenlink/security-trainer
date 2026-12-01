@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/forbiddenlink/security-trainer/compare/v1.3.2...v1.4.0) (2026-12-01)
+
+
+### Features
+
+* **seo:** prerender per-route HTML for public routes at build time ([#170](https://github.com/forbiddenlink/security-trainer/issues/170)) ([14a7a32](https://github.com/forbiddenlink/security-trainer/commit/14a7a321f426409604c0e96c16791f6451f6d91b))
+
 ## [1.3.2](https://github.com/forbiddenlink/security-trainer/compare/v1.3.1...v1.3.2) (2026-11-27)
 
 
