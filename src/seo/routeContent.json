@@ -1,0 +1,84 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Security Trainer | Cyber Security Training",
+      "heading": "Break it here. Fix it at work.",
+      "description": "A free, hands-on application security trainer with {moduleCount} modules on the OWASP Top 10, injection, authentication, cloud and AI security, plus in-browser labs, quizzes and CTF challenges.",
+      "body": [
+        "Security Trainer is a free, hands-on trainer for application security. It has {moduleCount} modules covering the OWASP Top 10, injection, authentication, cloud security and AI security, with in-browser code labs, quizzes and capture the flag challenges.",
+        "No signup is needed to start. Progress, XP and badges are saved in your browser, and an account is optional if you want to sync across devices."
+      ]
+    },
+    {
+      "path": "/modules",
+      "title": "Security Modules | Security Trainer",
+      "heading": "Active Operations: all security modules",
+      "description": "Browse all {moduleCount} Security Trainer modules, from the OWASP Top 10 and SQL injection to XSS, CSRF, API security and cloud security. Each mixes briefings, knowledge checks and code labs.",
+      "body": [
+        "Every module mixes short briefings, knowledge checks and hands-on code labs. Pick a topic such as SQL injection, cross-site scripting, broken authentication or server-side request forgery and work through it lesson by lesson.",
+        "Modules are grouped by area, including web security, API and backend security, advanced attacks, security awareness, compliance and infrastructure."
+      ]
+    },
+    {
+      "path": "/paths",
+      "title": "Learning Paths | Security Trainer",
+      "heading": "Learning Paths",
+      "description": "Ordered tracks of Security Trainer modules that build on each other, from web security fundamentals to API, cloud and compliance topics. Finish a track to earn bonus XP.",
+      "body": [
+        "Learning paths are ordered tracks of modules that build on each other. Finishing every module in a track earns bonus XP.",
+        "Tracks can be taken in any order. Advanced tracks unlock after you complete a set number of modules."
+      ]
+    },
+    {
+      "path": "/ctf",
+      "title": "CTF Challenges | Security Trainer",
+      "heading": "Capture the flag challenges",
+      "description": "Practice capture the flag puzzles in your browser across web, crypto, forensics, reverse engineering and OSINT. Find the FLAG{...} string, use optional hints and earn points.",
+      "body": [
+        "These capture the flag challenges run in your browser. Each one hides a flag in the format FLAG{...}. Find it and submit it to earn points.",
+        "Challenges span web exploitation, cryptography, forensics, reverse engineering and miscellaneous puzzles, from easy to insane difficulty. Optional hints are available, and using a hint reduces the points you earn."
+      ]
+    },
+    {
+      "path": "/challenge",
+      "title": "Final Exam | Security Trainer",
+      "heading": "Final exam",
+      "description": "A timed security quiz drawn at random from every Security Trainer module. One clock, a handful of questions and one mistake ends the run. Clear it to earn a badge and bonus XP.",
+      "body": [
+        "The final exam is a timed run of questions drawn at random from the knowledge checks in every module. You get one clock for the whole run, and one wrong answer ends it.",
+        "Clearing the exam awards bonus XP and the Elite Hacker badge inside the app."
+      ]
+    },
+    {
+      "path": "/scam-survival",
+      "title": "Scam Survival | Security Trainer",
+      "heading": "Scam survival",
+      "description": "Practice spotting scams with short, made-up messages. Choose how you would respond, with no timers and no scores against other people. The goal is good judgement, not fear.",
+      "body": [
+        "Scam survival presents short, made-up messages and asks how you would respond. There are no scores against other people and no timers. Some messages are real, so the goal is good judgement, not fear.",
+        "The levels cover awareness and pausing, verification, social engineering and the long game. Text only and high contrast display options are available, and guest progress is not saved."
+      ]
+    },
+    {
+      "path": "/cascading-failure",
+      "title": "Cascading Failure Drill | Security Trainer",
+      "heading": "Cascading failure",
+      "description": "An on-call incident drill for a small web shop. Each move has side effects that can show up turns later, and there is no perfect fix. Practice triage under uncertainty.",
+      "body": [
+        "You are on call for Brightcart, a small web shop made of a web app on a managed host, a hosted database and a payment provider. Nothing is on fire yet, and nobody has told you what is wrong.",
+        "There is no perfect fix. Each move has side effects, and some show up a few turns later. You get up to 10 turns, and each turn you take one action or ask one question. A postmortem follows."
+      ]
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy and Terms | Security Trainer",
+      "heading": "Privacy and Terms",
+      "description": "Plain-language disclosure of what Security Trainer stores in your browser, what an optional account stores, how analytics work and how the optional AI hint feature handles data.",
+      "body": [
+        "Security Trainer is a free, open-source security training project. This page explains what it collects and how it is used.",
+        "Progress such as XP, levels, badges, streaks and completed lessons is kept in your browser's local storage, and stays on your device unless you create an account. An account is optional and is used for sign-in and cloud progress sync. The page also covers analytics, the optional AI hint feature and the terms of use."
+      ]
+    }
+  ]
+}
