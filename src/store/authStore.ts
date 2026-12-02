@@ -376,11 +376,11 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     const { user } = get();
     set({ leaderboardLoading: true });
 
-    // Read from the PII-free `leaderboard` view, not the profiles table
-    // (profiles SELECT is owner-only, so other users' rows aren't readable).
+    // Read from the PII-free `leaderboard` view (top 100, no ids), not the profiles
+    // table (profiles SELECT is owner-only, so other users' rows aren't readable).
     const { data, error } = await supabase
       .from("leaderboard")
-      .select("id, display_name, avatar_url, xp, level")
+      .select("display_name, avatar_url, xp, level")
       .order("xp", { ascending: false })
       .limit(50);
 
@@ -393,7 +393,6 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     // Add rank to each entry
     const leaderboard: LeaderboardEntry[] = (data || []).map(
       (entry, index) => ({
-        id: entry.id,
         display_name: entry.display_name,
         avatar_url: entry.avatar_url,
         xp: entry.xp,
@@ -402,20 +401,17 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
       }),
     );
 
-    // Find current user's rank
+    // The view exposes no ids, so the signed-in user's own rank comes from a
+    // server function that returns only a number.
     let userRank: number | null = null;
     if (user) {
-      const userEntry = leaderboard.find((entry) => entry.id === user.id);
-      if (userEntry) {
-        userRank = userEntry.rank || null;
+      const { data: rank, error: rankError } = await supabase.rpc(
+        "my_leaderboard_rank",
+      );
+      if (rankError) {
+        console.error("Fetch leaderboard rank error:", rankError);
       } else {
-        // User not in top 50, fetch their rank
-        const { count } = await supabase
-          .from("leaderboard")
-          .select("id", { count: "exact", head: true })
-          .gt("xp", get().profile?.xp || 0);
-
-        userRank = (count || 0) + 1;
+        userRank = rank;
       }
     }
 

@@ -65,10 +65,9 @@ export interface Database {
       };
     };
     Views: {
-      // PII-free public leaderboard (see supabase/schema.sql).
+      // PII-free public leaderboard: no ids, top 100 (see supabase/schema.sql).
       leaderboard: {
         Row: {
-          id: string;
           display_name: string | null;
           avatar_url: string | null;
           xp: number;
@@ -79,6 +78,7 @@ export interface Database {
     };
     Functions: {
       delete_own_account: { Args: Record<string, never>; Returns: undefined };
+      my_leaderboard_rank: { Args: Record<string, never>; Returns: number | null };
     };
     Enums: {
       [_ in never]: never;
@@ -94,7 +94,6 @@ export type ProfileInsert = Database["public"]["Tables"]["profiles"]["Insert"];
 export type ProfileUpdate = Database["public"]["Tables"]["profiles"]["Update"];
 
 export interface LeaderboardEntry {
-  id: string;
   display_name: string | null;
   avatar_url: string | null;
   xp: number;

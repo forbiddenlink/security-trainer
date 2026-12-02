@@ -128,11 +128,18 @@ export const Leaderboard: React.FC = () => {
         <ol className="border-t border-border" aria-label="Rankings">
           {leaderboard.map((entry, index) => {
             const rank = entry.rank || index + 1;
-            const isCurrentUser = user?.id === entry.id;
+            // The public view carries no ids, so match the signed-in user's own
+            // row by its visible fields. Cosmetic only (the "You" marker).
+            const isCurrentUser =
+              !!profile &&
+              entry.display_name === profile.display_name &&
+              entry.avatar_url === profile.avatar_url &&
+              entry.xp === profile.xp &&
+              entry.level === profile.level;
             const avatar = getSafeAvatarUrl(entry.avatar_url);
             return (
               <li
-                key={entry.id}
+                key={rank}
                 className={clsx(
                   "flex items-center gap-4 border-b border-border py-3 pl-3",
                   isCurrentUser &&
