@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.2](https://github.com/forbiddenlink/security-trainer/compare/v1.4.1...v1.4.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **supabase:** narrow public leaderboard view to top 100 without user ids ([#176](https://github.com/forbiddenlink/security-trainer/issues/176)) ([7521260](https://github.com/forbiddenlink/security-trainer/commit/7521260704bb3c768571b9430315eebf177a6b8a))
+
 ## [1.4.1](https://github.com/forbiddenlink/security-trainer/compare/v1.4.0...v1.4.1) (2026-12-01)
 
 

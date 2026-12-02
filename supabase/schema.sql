@@ -45,10 +45,32 @@ create policy "Users can delete their own profile"
 
 -- Public leaderboard WITHOUT PII. Definer-rights view (security_invoker = false)
 -- reads across users but only exposes non-PII columns — email is never selected.
-create or replace view public.leaderboard
+-- Top 100 only, no ids (20261202120000_narrow_leaderboard_view.sql).
+drop view if exists public.leaderboard;
+create view public.leaderboard
 with (security_invoker = false) as
-    select id, display_name, avatar_url, xp, level
-    from public.profiles;
+    select display_name, avatar_url, xp, level
+    from public.profiles
+    order by xp desc nulls last, level desc nulls last
+    limit 100;
+
+create or replace function public.my_leaderboard_rank()
+returns integer
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+    select case
+        when (select auth.uid()) is null then null
+        else (
+            select count(*)::integer + 1
+            from public.profiles as p
+            where coalesce(p.xp, 0) > coalesce(
+                (select me.xp from public.profiles as me where me.id = (select auth.uid())), 0)
+        )
+    end;
+$$;
 
 -- Create index for leaderboard queries
 create index if not exists profiles_xp_idx on public.profiles (xp desc);
@@ -93,3 +115,5 @@ revoke all on public.profiles from public, anon, authenticated;
 grant select, insert, update, delete on public.profiles to authenticated;
 revoke all on public.leaderboard from public, anon, authenticated;
 grant select on public.leaderboard to anon, authenticated;
+revoke all on function public.my_leaderboard_rank() from public, anon, authenticated;
+grant execute on function public.my_leaderboard_rank() to authenticated;
