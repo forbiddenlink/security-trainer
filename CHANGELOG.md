@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/forbiddenlink/security-trainer/compare/v1.4.0...v1.4.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** upgrade Upstash SDKs for 2026-11 security advisories ([#173](https://github.com/forbiddenlink/security-trainer/issues/173)) ([4f98d9c](https://github.com/forbiddenlink/security-trainer/commit/4f98d9c5954a3633b538a0d110ca0f41e80f1c24))
+
 ## [1.4.0](https://github.com/forbiddenlink/security-trainer/compare/v1.3.2...v1.4.0) (2026-12-01)
 
 
