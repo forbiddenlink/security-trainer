@@ -1,0 +1,29 @@
+# Security Trainer
+
+> Security Trainer is a free, hands-on trainer for application security, with in-browser code labs, quizzes, CTF challenges, and progress that saves without an account.
+
+Security Trainer teaches web security by having you attack and then patch real code. It covers the OWASP Top 10, authentication and session flaws, injection, cloud, container and API security, compliance basics (GDPR, HIPAA, PCI-DSS, SOC 2), phishing and social engineering, and AI security. Modules mix short briefings, knowledge checks, and code labs. No signup is needed; progress is stored in the browser, and an optional account syncs it across devices.
+
+## Learn
+
+- [Modules](https://security-trainer.vercel.app/modules): the full catalog of security modules, from the OWASP Top 10 and SQL injection to XSS, CSRF, API security, and cloud security.
+- [Learning paths](https://security-trainer.vercel.app/paths): ordered tracks of modules that build on each other, from web fundamentals to API, cloud, and compliance topics.
+- Example modules: [SQL injection](https://security-trainer.vercel.app/modules/sql-injection), [Cross-site scripting](https://security-trainer.vercel.app/modules/xss-basics), [OWASP intro](https://security-trainer.vercel.app/modules/owasp-intro), [API security](https://security-trainer.vercel.app/modules/api-security), [Cloud security](https://security-trainer.vercel.app/modules/cloud-security).
+
+## Practice
+
+- [CTF challenges](https://security-trainer.vercel.app/ctf): capture-the-flag puzzles in the browser across web, crypto, forensics, reverse engineering, and OSINT, with optional hints.
+- [Final exam](https://security-trainer.vercel.app/challenge): a timed security quiz drawn at random from every module.
+- [Scam survival](https://security-trainer.vercel.app/scam-survival): practice spotting scams with short, made-up messages, with no timers.
+- [Cascading failure drill](https://security-trainer.vercel.app/cascading-failure): an on-call incident drill for a small web shop, where each move has side effects.
+
+## Other
+
+- [Privacy and terms](https://security-trainer.vercel.app/privacy): what is stored in the browser, what an optional account stores, how analytics work, and how the optional AI hint feature handles data.
+- [Sitemap](https://security-trainer.vercel.app/sitemap.xml): every module and path page.
+
+## Technical details
+
+- Built with React, Vite, and TypeScript.
+- Code labs run in a Monaco editor; patches are checked by a static verifier with no dynamic code execution.
+- An optional Socratic AI tutor gives hints without giving away the answer.
