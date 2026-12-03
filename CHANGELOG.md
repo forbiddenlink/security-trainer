@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/forbiddenlink/security-trainer/compare/v1.4.2...v1.5.0) (2026-12-02)
+
+
+### Features
+
+* add llms.txt so AI assistants can cite the site ([#175](https://github.com/forbiddenlink/security-trainer/issues/175)) ([1594e69](https://github.com/forbiddenlink/security-trainer/commit/1594e696c316995d1a550fccfeab81d9cfe87165))
+
 ## [1.4.2](https://github.com/forbiddenlink/security-trainer/compare/v1.4.1...v1.4.2) (2026-12-02)
 
 
