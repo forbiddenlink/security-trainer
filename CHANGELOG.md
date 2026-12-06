@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/forbiddenlink/security-trainer/compare/v1.5.1...v1.5.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** raise cross-spawn floor to 7.1.1 for GHSA-w3gc-668g-rf8f ([#181](https://github.com/forbiddenlink/security-trainer/issues/181)) ([4e7c331](https://github.com/forbiddenlink/security-trainer/commit/4e7c33179811259862453b4ffc24b09393bb12a3))
+
 ## [1.5.1](https://github.com/forbiddenlink/security-trainer/compare/v1.5.0...v1.5.1) (2026-12-06)
 
 
