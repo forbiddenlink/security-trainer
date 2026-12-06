@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/forbiddenlink/security-trainer/compare/v1.5.0...v1.5.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** raise cross-spawn floor for ghsa-ghv9-86vm-4v8m ([#179](https://github.com/forbiddenlink/security-trainer/issues/179)) ([7907a6e](https://github.com/forbiddenlink/security-trainer/commit/7907a6e6dbe7131c615448299174f136e43bb034))
+
 ## [1.5.0](https://github.com/forbiddenlink/security-trainer/compare/v1.4.2...v1.5.0) (2026-12-02)
 
 
