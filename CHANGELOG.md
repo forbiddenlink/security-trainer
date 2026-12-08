@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.3](https://github.com/forbiddenlink/security-trainer/compare/v1.5.2...v1.5.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** raise minimatch override floor to the patched release ([#190](https://github.com/forbiddenlink/security-trainer/issues/190)) ([58e3f46](https://github.com/forbiddenlink/security-trainer/commit/58e3f46cec907df133216c80484e8c085aaa93fa))
+* **release:** request workflows permission on the release app token ([#188](https://github.com/forbiddenlink/security-trainer/issues/188)) ([baf03ce](https://github.com/forbiddenlink/security-trainer/commit/baf03ce97c6ba108bef8f9ae4b44de206601f4c7))
+
 ## [1.5.2](https://github.com/forbiddenlink/security-trainer/compare/v1.5.1...v1.5.2) (2026-12-06)
 
 
