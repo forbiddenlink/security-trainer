@@ -44,7 +44,7 @@ export const CascadingFailure: React.FC = () => {
               disabled={used || game.ended}
               onClick={() => setGame((g) => takeAction(g, a.id))}
               className={clsx(
-                "btn-ghost-rule w-full text-left",
+                "btn-ghost-rule w-full !h-auto min-h-12 justify-start py-2 text-left",
                 (used || game.ended) && "opacity-50 cursor-not-allowed",
               )}
             >
