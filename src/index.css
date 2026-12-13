@@ -459,6 +459,13 @@ p {
     white-space: nowrap;
   }
 
+  /* Touch screens: meet the 44px minimum tap target. */
+  @media (pointer: coarse) {
+    .filter-pill {
+      height: 44px;
+    }
+  }
+
   .filter-pill:hover {
     border-color: var(--color-foreground);
   }

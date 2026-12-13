@@ -144,7 +144,7 @@ export const ScamSurvival: React.FC = () => {
 
   const hc = highContrast;
   const btn = clsx(
-    "w-full text-left px-4 py-3 rounded-[var(--radius-sm)] border",
+    "w-full h-auto min-h-12 flex-col items-start justify-center text-left px-4 py-3 rounded-[var(--radius-sm)] border",
     hc
       ? "border-2 border-white bg-black text-white hover:bg-white hover:text-black disabled:opacity-100 disabled:border-dashed"
       : "btn-ghost-rule",

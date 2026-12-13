@@ -215,7 +215,7 @@ function LessonSession({
             </span>
           </p>
           <div className="flex items-center gap-2 min-w-0">
-            <h1 className="text-h4 font-body [font-stretch:100%] tracking-normal truncate">
+            <h1 className="text-h4 font-body [font-stretch:100%] tracking-normal min-w-0 [overflow-wrap:anywhere]">
               {currentLesson.title}
             </h1>
             <span className="ui-chip shrink-0">{currentLesson.type}</span>
@@ -257,7 +257,7 @@ function LessonSession({
             <button
               type="button"
               onClick={() => setShowLessonMenu(!showLessonMenu)}
-              className="h-9 inline-flex items-center gap-2 font-mono text-caption uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground transition-colors px-3 rounded-[var(--radius-sm)] border border-border hover:border-foreground"
+              className="h-9 max-md:min-h-11 inline-flex items-center gap-2 font-mono text-caption uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground transition-colors px-3 rounded-[var(--radius-sm)] border border-border hover:border-foreground"
               aria-expanded={showLessonMenu}
               aria-haspopup="true"
               aria-label={`Step ${currentLessonIndex + 1} of ${module.lessons.length}. Click to see all lessons.`}

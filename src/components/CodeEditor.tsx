@@ -15,7 +15,7 @@ const defineSignalTheme: BeforeMount = (monaco) => {
     colors: {
       "editor.background": "#0c0d0b",
       "editor.foreground": "#ecebe4",
-      "editorLineNumber.foreground": "#55554c",
+      "editorLineNumber.foreground": "#8a8a7e",
       "editorLineNumber.activeForeground": "#d7f75b",
       "editorCursor.foreground": "#d7f75b",
       "editor.selectionBackground": "#3b4a0799",
@@ -38,6 +38,9 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
   language = "javascript",
   readOnly = false,
 }) => {
+  const narrow =
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 639px)").matches;
   return (
     <div className="h-full w-full overflow-hidden bg-[#0c0d0b]">
       <Editor
@@ -53,6 +56,8 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           fontFamily: "'IBM Plex Mono', ui-monospace, monospace",
           scrollBeyondLastLine: false,
           readOnly: readOnly,
+          // Phone widths fit ~35 columns; wrap so lines are not clipped.
+          wordWrap: narrow ? "on" : "off",
           padding: { top: 16, bottom: 16 },
         }}
       />
