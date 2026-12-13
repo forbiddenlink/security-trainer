@@ -112,7 +112,7 @@ export const Header: React.FC<HeaderProps> = memo((props) => {
         <button
           type="button"
           onClick={onMenuClick}
-          className="lg:hidden grid h-10 w-10 place-items-center rounded-[var(--radius-sm)] border border-border text-foreground hover:border-foreground"
+          className="lg:hidden grid shrink-0 h-10 w-10 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 place-items-center rounded-[var(--radius-sm)] border border-border text-foreground hover:border-foreground"
           aria-label={
             menuOpen ? "Close navigation menu" : "Open navigation menu"
           }
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = memo((props) => {
         <button
           type="button"
           onClick={openCommandPalette}
-          className="hidden md:flex h-10 w-56 lg:w-64 items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-card px-3 text-body-sm text-muted-foreground hover:border-foreground hover:text-foreground"
+          className="hidden md:flex h-10 [@media(pointer:coarse)]:h-11 w-56 lg:w-64 items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-card px-3 text-body-sm text-muted-foreground hover:border-foreground hover:text-foreground"
           aria-label="Search modules, paths and challenges"
           aria-keyshortcuts="Meta+K Control+K"
         >
@@ -177,7 +177,7 @@ export const Header: React.FC<HeaderProps> = memo((props) => {
         <button
           type="button"
           onClick={openCommandPalette}
-          className="md:hidden grid h-10 w-10 place-items-center rounded-[var(--radius-sm)] border border-border text-foreground"
+          className="md:hidden grid h-10 w-10 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 place-items-center rounded-[var(--radius-sm)] border border-border text-foreground"
           aria-label="Search"
         >
           <Search className="w-4 h-4" aria-hidden="true" />
@@ -226,13 +226,13 @@ export const Header: React.FC<HeaderProps> = memo((props) => {
 
         {isSupabaseConfigured() ? (
           loading ? (
-            <div className="h-10 w-10 rounded-[var(--radius-sm)] bg-muted animate-pulse" />
+            <div className="h-10 w-10 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 rounded-[var(--radius-sm)] bg-muted animate-pulse" />
           ) : user ? (
             <div className="relative" ref={menuRef}>
               <button
                 type="button"
                 onClick={() => setShowUserMenu(!showUserMenu)}
-                className="flex h-10 items-center gap-2 rounded-[var(--radius-sm)] border border-border pl-1 pr-2 hover:border-foreground"
+                className="flex h-10 [@media(pointer:coarse)]:h-11 items-center gap-2 rounded-[var(--radius-sm)] border border-border pl-1 pr-2 hover:border-foreground"
                 aria-label="User menu"
                 aria-expanded={showUserMenu}
               >
@@ -285,7 +285,7 @@ export const Header: React.FC<HeaderProps> = memo((props) => {
             <Button
               onClick={() => openAuthModal("login")}
               variant="outline"
-              className="h-10 whitespace-nowrap shrink-0"
+              className="h-10 [@media(pointer:coarse)]:h-11 whitespace-nowrap shrink-0"
             >
               <LogIn className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">Sign in</span>
