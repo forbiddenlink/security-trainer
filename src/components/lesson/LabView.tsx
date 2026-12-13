@@ -320,6 +320,7 @@ export const LabView: React.FC<LabViewProps> = memo(
                 type="button"
                 variant="secondary"
                 size="sm"
+                className="max-lg:min-h-11"
                 onClick={handleResetCode}
                 aria-label="Reset code to initial state"
               >
@@ -375,7 +376,7 @@ export const LabView: React.FC<LabViewProps> = memo(
               type="button"
               variant={isExhausted ? "secondary" : "outline"}
               size="sm"
-              className="w-full"
+              className="w-full max-lg:min-h-11"
               onClick={handleRequestHint}
               disabled={tutorLoading || isExhausted || patched}
               aria-label={
@@ -499,7 +500,7 @@ export const LabView: React.FC<LabViewProps> = memo(
               tabIndex={activeTab === "editor" ? 0 : -1}
               onClick={() => setActiveTab("editor")}
               className={clsx(
-                "flex items-center gap-2 px-3 h-8 rounded-[var(--radius-sm)] font-mono text-caption uppercase tracking-[0.1em] transition-colors",
+                "relative flex items-center gap-2 px-3 h-8 rounded-[var(--radius-sm)] font-mono text-caption uppercase tracking-[0.1em] transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
                 activeTab === "editor"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -517,7 +518,7 @@ export const LabView: React.FC<LabViewProps> = memo(
               tabIndex={activeTab === "terminal" ? 0 : -1}
               onClick={() => setActiveTab("terminal")}
               className={clsx(
-                "flex items-center gap-2 px-3 h-8 rounded-[var(--radius-sm)] font-mono text-caption uppercase tracking-[0.1em] transition-colors",
+                "relative flex items-center gap-2 px-3 h-8 rounded-[var(--radius-sm)] font-mono text-caption uppercase tracking-[0.1em] transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
                 activeTab === "terminal"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -594,7 +595,7 @@ export const LabView: React.FC<LabViewProps> = memo(
             <Button
               onClick={handleVerify}
               variant="signal"
-              className="px-5"
+              className="px-5 whitespace-nowrap shrink-0"
               disabled={patched}
               aria-label="Deploy patch and verify your code fix"
             >
