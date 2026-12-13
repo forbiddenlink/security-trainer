@@ -853,7 +853,7 @@ export const CTFChallenges: React.FC = () => {
               <button
                 key={d}
                 type="button"
-                className="filter-pill filter-pill-soft !h-8"
+                className="filter-pill filter-pill-soft !h-8 [@media(pointer:coarse)]:!h-11"
                 aria-pressed={difficultyFilter === d}
                 onClick={() =>
                   setDifficultyFilter(difficultyFilter === d ? "all" : d)
@@ -865,7 +865,7 @@ export const CTFChallenges: React.FC = () => {
             {solvedCount > 0 && (
               <button
                 type="button"
-                className="filter-pill filter-pill-soft !h-8"
+                className="filter-pill filter-pill-soft !h-8 [@media(pointer:coarse)]:!h-11"
                 aria-pressed={hideSolved}
                 onClick={() => setHideSolved(!hideSolved)}
               >
