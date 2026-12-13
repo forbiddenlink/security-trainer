@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.4](https://github.com/forbiddenlink/security-trainer/compare/v1.5.3...v1.5.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ui:** keep hero CTA labels on one line at desktop ([#191](https://github.com/forbiddenlink/security-trainer/issues/191)) ([8abaa70](https://github.com/forbiddenlink/security-trainer/commit/8abaa7068dc4a8ba7e9ec8d7e25dccf9268101b5))
+
 ## [1.5.3](https://github.com/forbiddenlink/security-trainer/compare/v1.5.2...v1.5.3) (2026-12-08)
 
 
