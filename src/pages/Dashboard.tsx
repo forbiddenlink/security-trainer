@@ -108,18 +108,20 @@ export const Dashboard: React.FC = () => {
               cloud and AI security, with in-browser code labs, quizzes and CTF
               flags.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <Link
                 to={lessonHref(firstMission, firstMission.lessons[0]?.id)}
-                className="btn-signal"
+                className="btn-signal sm:whitespace-nowrap"
               >
-                Start mission {opNumber(firstMission)}
-                <span className="hidden sm:inline -ml-2">
-                  : {firstMission.title}
+                <span>
+                  Start mission {opNumber(firstMission)}
+                  <span className="hidden sm:inline">
+                    : {firstMission.title}
+                  </span>
                 </span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
-              <Link to="/modules" className="btn-ghost-rule">
+              <Link to="/modules" className="btn-ghost-rule sm:whitespace-nowrap">
                 Browse all {MODULES.length} modules
               </Link>
             </div>
