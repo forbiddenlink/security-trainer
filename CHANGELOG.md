@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.5](https://github.com/forbiddenlink/security-trainer/compare/v1.5.4...v1.5.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* 44px header buttons on touch and wrapped Cascading Failure actions ([#195](https://github.com/forbiddenlink/security-trainer/issues/195)) ([cb892cc](https://github.com/forbiddenlink/security-trainer/commit/cb892cc0b5143649e02ab62eef18ba56669bffcb))
+* phone-width fixes for labs, Scam Survival and CTF filters ([#193](https://github.com/forbiddenlink/security-trainer/issues/193)) ([b102461](https://github.com/forbiddenlink/security-trainer/commit/b102461f0c63e38fe91b0a60420e0ac8b04016a1))
+
 ## [1.5.4](https://github.com/forbiddenlink/security-trainer/compare/v1.5.3...v1.5.4) (2026-12-13)
 
 
