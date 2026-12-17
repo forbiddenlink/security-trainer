@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.6](https://github.com/forbiddenlink/security-trainer/compare/v1.5.5...v1.5.6) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** patch vite and semver advisories ([#201](https://github.com/forbiddenlink/security-trainer/issues/201)) ([b2578c4](https://github.com/forbiddenlink/security-trainer/commit/b2578c4d35d762ed5cbbf5681b6afc605d789462))
+
 ## [1.5.5](https://github.com/forbiddenlink/security-trainer/compare/v1.5.4...v1.5.5) (2026-12-14)
 
 
