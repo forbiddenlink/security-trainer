@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.7](https://github.com/forbiddenlink/security-trainer/compare/v1.5.6...v1.5.7) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** parse5 8.1.1 and zod 4.6.6+ for open advisories ([#206](https://github.com/forbiddenlink/security-trainer/issues/206)) ([17ad8ac](https://github.com/forbiddenlink/security-trainer/commit/17ad8ac636bdf1e2a56a24ca731dbb8685b66895))
+
 ## [1.5.6](https://github.com/forbiddenlink/security-trainer/compare/v1.5.5...v1.5.6) (2026-12-17)
 
 
