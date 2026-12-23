@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.8](https://github.com/forbiddenlink/security-trainer/compare/v1.5.7...v1.5.8) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update es-toolkit to 1.54.0 for a high advisory ([#209](https://github.com/forbiddenlink/security-trainer/issues/209)) ([9994c03](https://github.com/forbiddenlink/security-trainer/commit/9994c03ea8828da2f858c2e701f046679e80e8bb))
+
 ## [1.5.7](https://github.com/forbiddenlink/security-trainer/compare/v1.5.6...v1.5.7) (2026-12-22)
 
 
