@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/forbiddenlink/security-trainer/compare/v1.5.8...v1.6.0) (2026-12-24)
+
+
+### Features
+
+* **email:** brand the account emails ([#211](https://github.com/forbiddenlink/security-trainer/issues/211)) ([957bc25](https://github.com/forbiddenlink/security-trainer/commit/957bc257533884daa9e83b416f1117953eb16306))
+
 ## [1.5.8](https://github.com/forbiddenlink/security-trainer/compare/v1.5.7...v1.5.8) (2026-12-23)
 
 
