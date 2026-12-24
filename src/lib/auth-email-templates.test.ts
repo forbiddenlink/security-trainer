@@ -1,10 +1,12 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import config from "../../supabase/config.toml?raw";
 
-const root = process.cwd();
-const config = readFileSync(join(root, "supabase/config.toml"), "utf8");
+const templates = import.meta.glob<string>("../../supabase/templates/*.html", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 const emails = [
   ...config.matchAll(
     /^\[auth\.email\.(?:template|notification)\.(\w+)\]\n(?:enabled = true\n)?subject = "(.+)"\ncontent_path = "(.+)"/gm
@@ -19,7 +21,7 @@ describe("Supabase auth emails", () => {
   });
 
   it.each(emails)("$type is branded and complete", ({ type, subject, path }) => {
-    const html = readFileSync(join(root, path), "utf8");
+    const html = templates[path.replace("./", "../../")];
 
     expect(subject).toContain("Security Trainer");
     expect(html).toContain(`<title>${subject}</title>`);
