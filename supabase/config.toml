@@ -14,3 +14,8 @@ content_path = "./supabase/templates/confirmation.html"
 [auth.email.template.recovery]
 subject = "Reset your Security Trainer password"
 content_path = "./supabase/templates/recovery.html"
+
+[auth.email.notification.password_changed]
+enabled = true
+subject = "Your Security Trainer password was changed"
+content_path = "./supabase/templates/password_changed.html"

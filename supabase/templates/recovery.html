@@ -1,13 +1,34 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Reset your Security Trainer password</title>
-  </head>
-  <body>
-    <h1>Reset your Security Trainer password</h1>
-    <p>Use this link to choose a new password for your Security Trainer account.</p>
-    <p><a href="{{ .ConfirmationURL }}">Reset password</a></p>
-    <p>If you didn’t request this, you can ignore this email.</p>
-  </body>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Reset your Security Trainer password</title>
+<style>
+:root{color-scheme:light dark}
+@media (max-width:480px){.outer{padding:20px 12px!important}.pad{padding-left:22px!important;padding-right:22px!important}h1{font-size:24px!important}.btnw{width:100%!important}.btn a{display:block!important}}
+@media (prefers-color-scheme:dark){.bg{background-color:#0c0d0b!important}.card{background-color:#151613!important;border-color:#3a3b34!important}.ink{color:#ecebe4!important}.muted{color:#b3b2a8!important}.rule{border-color:#3a3b34!important}.btn{background-color:#d7f75b!important}.btn a{color:#12130f!important}.lnk{color:#d7f75b!important}.play{background-color:#d7f75b!important}.track{background-color:#3a3b34!important}}
+</style>
+</head>
+<body class="bg" style="margin:0;padding:0;background-color:#f3f2ec;-webkit-text-size-adjust:100%;">
+<div aria-hidden="true" style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">Use this link to choose a new Security Trainer password.</div>
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr><td class="bg outer" align="center" style="padding:40px 16px;background-color:#f3f2ec;">
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width:520px;">
+<tr><td align="left">
+<table class="card" role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#fbfbf7;border:1px solid #cfcdc2;border-radius:3px;">
+<tr><td class="pad" style="padding:14px 36px;background-color:#d7f75b;"><table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td width="44" style="width:44px;"><img src="https://security-trainer.vercel.app/apple-touch-icon.png" alt="" width="32" height="32" style="display:block;border:0;border-radius:3px;"></td><td class="" style="font:600 18px/32px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#12130f;">Security Trainer</td></tr></table></td></tr>
+<tr><td class="pad" style="padding:34px 36px 32px;"><h1 class="ink" style="margin:0 0 14px;font:700 27px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:-0.01em;color:#12130f;">Choose a new password</h1><p class="ink" style="margin:0 0 26px;font:400 16px/25px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#12130f;">We received a request to reset the password for your Security Trainer account.</p><table role="presentation" border="0" cellspacing="0" cellpadding="0" class="btnw"><tr><td class="btn" align="center" bgcolor="#3b4a07" style="border-radius:3px;background-color:#3b4a07;">
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font:600 16px/22px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f6f8e4;text-decoration:none;border-radius:3px;">Reset password</a></td></tr></table></td></tr>
+<tr><td class="pad rule" style="padding:22px 36px 28px;border-top:1px solid #cfcdc2;"><p class="muted" style="margin:0;font:400 14px/22px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#55554c;">If you did not ask for this, ignore this email. Your password stays the same.</p><p class="muted" style="margin:14px 0 0;font:400 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#55554c;">Button not working? Paste this link into your browser:<br>
+<a class="lnk" href="{{ .ConfirmationURL }}" style="color:#3b4a07;word-break:break-all;">{{ .ConfirmationURL }}</a></p></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:18px 0 0;text-align:center;"><a class="muted" href="https://security-trainer.vercel.app" style="font:400 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#55554c;text-decoration:none;">security-trainer.vercel.app</a></td></tr>
+</table>
+</td></tr>
+</table>
+</body>
 </html>
