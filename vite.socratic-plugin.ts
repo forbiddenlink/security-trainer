@@ -4,7 +4,7 @@
  */
 import type { Plugin, Connect } from "vite";
 import {
-  buildSocraticPrompt,
+  buildSocraticRequest,
   parseSocraticBody,
 } from "./src/lib/socraticPrompt";
 
@@ -63,7 +63,6 @@ export function socraticHintApiPlugin(): Plugin {
             res.end(JSON.stringify({ error: parsed.error }));
             return;
           }
-          const prompt = buildSocraticPrompt(parsed.value);
 
           const response = await fetch(
             "https://api.groq.com/openai/v1/chat/completions",
@@ -73,19 +72,7 @@ export function socraticHintApiPlugin(): Plugin {
                 Authorization: `Bearer ${apiKey}`,
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({
-                model: "llama-3.1-8b-instant",
-                temperature: 0.4,
-                response_format: { type: "json_object" },
-                messages: [
-                  {
-                    role: "system",
-                    content:
-                      'You are a cybersecurity instructor using the Socratic method. Reply with JSON only: {"hint":"...","conceptPointer":"..."}',
-                  },
-                  { role: "user", content: prompt },
-                ],
-              }),
+              body: JSON.stringify(buildSocraticRequest(parsed.value)),
             },
           );
 

@@ -14,7 +14,7 @@ Live: https://security-trainer.vercel.app
 - Animation: Framer Motion; Editor: Monaco (`@monaco-editor/react`);
   Terminal: xterm.js; Diagrams: Mermaid
 - Backend/auth: Supabase (`@supabase/supabase-js`)
-- AI: Groq (`llama-3.1-8b-instant`) via a rate-limited serverless endpoint
+- AI: Groq (`openai/gpt-oss-20b`) via a rate-limited serverless endpoint
   (`api/socratic-hint.ts`), rate-limited with `@upstash/ratelimit` +
   `@upstash/redis`
 - Testing: Vitest + Testing Library (unit), Playwright (e2e)

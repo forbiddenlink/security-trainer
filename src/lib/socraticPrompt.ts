@@ -83,3 +83,30 @@ Return JSON with exactly:
   "conceptPointer": "<the OWASP concept or technical term they should research>"
 }`;
 }
+
+/**
+ * Groq no longer serves llama-3.1-8b-instant (404 model_not_found).
+ * Check before changing: https://console.groq.com/docs/deprecations
+ */
+export const SOCRATIC_MODEL = "openai/gpt-oss-20b";
+
+/** Groq chat request for a hint, shared so production and local dev send the same thing. */
+export function buildSocraticRequest(input: SocraticInput): Record<string, unknown> {
+  return {
+    model: SOCRATIC_MODEL,
+    temperature: 0.4,
+    // Reasoning tokens count against this budget, so it sits above the visible reply.
+    max_completion_tokens: 1024,
+    reasoning_effort: "low",
+    include_reasoning: false,
+    response_format: { type: "json_object" },
+    messages: [
+      {
+        role: "system",
+        content:
+          'You are a cybersecurity instructor using the Socratic method. Reply with JSON only: {"hint":"...","conceptPointer":"..."}',
+      },
+      { role: "user", content: buildSocraticPrompt(input) },
+    ],
+  };
+}

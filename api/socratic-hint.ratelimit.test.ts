@@ -107,7 +107,7 @@ describe("socratic-hint rate limit", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it("caps max_tokens on the model call and uses a repo-prefixed budget key", async () => {
+  it("caps output tokens on the model call and uses a repo-prefixed budget key", async () => {
     limit.mockResolvedValue({ success: true });
     redisOps.incr.mockResolvedValue(5);
     const f = vi.fn().mockResolvedValue({
@@ -120,7 +120,9 @@ describe("socratic-hint rate limit", () => {
     const res = await call();
     expect(res.code).toBe(200);
     const body = JSON.parse(f.mock.calls[0][1].body as string);
-    expect(body.max_tokens).toBe(600);
+    expect(body.max_completion_tokens).toBe(1024);
+    expect(body.reasoning_effort).toBe("low");
+    expect(body.model).toBe("openai/gpt-oss-20b");
     expect(redisOps.incr.mock.calls[0][0]).toMatch(/^security-trainer:budget:/);
   });
 });

@@ -22,7 +22,7 @@ No signup is needed. Progress is stored in your browser, and an optional account
 
 - **Modules** with theory, quiz and lab lessons (`src/data/modules/`). Each module shows a time estimate and its lesson mix. 23 modules are tagged with their [OWASP Top 10:2025](https://owasp.org/Top10/2025/) category (`src/data/owaspTop10.ts`).
 - **Code labs** in a Monaco editor. Patches are checked by a static verifier registry with no dynamic code execution (`src/utils/labVerification.ts`). After a passing patch, the lab shows the reference fix.
-- **Socratic AI tutor**. It gives hints without handing over the answer: Groq `llama-3.1-8b-instant`, served by the rate-limited `api/socratic-hint.ts`.
+- **Socratic AI tutor**. It gives hints without handing over the answer: Groq `openai/gpt-oss-20b`, served by the rate-limited `api/socratic-hint.ts`.
 - **Terminal and diagrams.** An xterm.js terminal for command-line exercises, and Mermaid diagrams of attack flows.
 - **Learning paths.** Six ordered tracks, each with a route map, a resume link and a certificate.
 

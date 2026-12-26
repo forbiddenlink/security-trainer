@@ -17,7 +17,7 @@
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import {
-  buildSocraticPrompt,
+  buildSocraticRequest,
   parseSocraticBody,
 } from "../src/lib/socraticPrompt.js";
 
@@ -27,7 +27,7 @@ type ReqReq = {
   headers?: Record<string, string | string[] | undefined>;
 };
 
-// Default 2000 successful calls/day (~llama-3.1-8b, negligible cost) unless overridden.
+// Default 2000 successful calls/day (small Groq model, negligible cost) unless overridden.
 const DAILY_BUDGET = Number(process.env.AI_DAILY_BUDGET ?? "2000");
 
 let redis: Redis | null = null;
@@ -174,7 +174,6 @@ export default async function handler(req: ReqReq, res: ResLike) {
     return res.status(429).json({ error: "Daily AI limit reached" });
   }
 
-  const prompt = buildSocraticPrompt(input);
 
   try {
     const response = await fetch(
@@ -185,20 +184,7 @@ export default async function handler(req: ReqReq, res: ResLike) {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          model: "llama-3.1-8b-instant",
-          temperature: 0.4,
-          max_tokens: 600,
-          response_format: { type: "json_object" },
-          messages: [
-            {
-              role: "system",
-              content:
-                'You are a cybersecurity instructor using the Socratic method. Reply with JSON only: {"hint":"...","conceptPointer":"..."}',
-            },
-            { role: "user", content: prompt },
-          ],
-        }),
+        body: JSON.stringify(buildSocraticRequest(input)),
       },
     );
 
