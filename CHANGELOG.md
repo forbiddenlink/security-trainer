@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/forbiddenlink/security-trainer/compare/v1.6.0...v1.6.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ai:** move hints to a model Groq still serves ([#213](https://github.com/forbiddenlink/security-trainer/issues/213)) ([ab8853f](https://github.com/forbiddenlink/security-trainer/commit/ab8853f97086b395160a48c9de662f89c6749f00))
+
 ## [1.6.0](https://github.com/forbiddenlink/security-trainer/compare/v1.5.8...v1.6.0) (2026-12-24)
 
 
