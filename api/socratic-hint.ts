@@ -27,7 +27,7 @@ type ReqReq = {
   headers?: Record<string, string | string[] | undefined>;
 };
 
-// Default 2000 successful calls/day (~llama-3.1-8b, negligible cost) unless overridden.
+// Default 2000 successful calls/day (small Groq model, negligible cost) unless overridden.
 const DAILY_BUDGET = Number(process.env.AI_DAILY_BUDGET ?? "2000");
 
 let redis: Redis | null = null;

@@ -84,12 +84,21 @@ Return JSON with exactly:
 }`;
 }
 
+/**
+ * Groq no longer serves llama-3.1-8b-instant (404 model_not_found).
+ * Check before changing: https://console.groq.com/docs/deprecations
+ */
+export const SOCRATIC_MODEL = "openai/gpt-oss-20b";
+
 /** Groq chat request for a hint, shared so production and local dev send the same thing. */
 export function buildSocraticRequest(input: SocraticInput): Record<string, unknown> {
   return {
-    model: "llama-3.1-8b-instant",
+    model: SOCRATIC_MODEL,
     temperature: 0.4,
-    max_tokens: 600,
+    // Reasoning tokens count against this budget, so it sits above the visible reply.
+    max_completion_tokens: 1024,
+    reasoning_effort: "low",
+    include_reasoning: false,
     response_format: { type: "json_object" },
     messages: [
       {
