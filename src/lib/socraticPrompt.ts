@@ -83,3 +83,21 @@ Return JSON with exactly:
   "conceptPointer": "<the OWASP concept or technical term they should research>"
 }`;
 }
+
+/** Groq chat request for a hint, shared so production and local dev send the same thing. */
+export function buildSocraticRequest(input: SocraticInput): Record<string, unknown> {
+  return {
+    model: "llama-3.1-8b-instant",
+    temperature: 0.4,
+    max_tokens: 600,
+    response_format: { type: "json_object" },
+    messages: [
+      {
+        role: "system",
+        content:
+          'You are a cybersecurity instructor using the Socratic method. Reply with JSON only: {"hint":"...","conceptPointer":"..."}',
+      },
+      { role: "user", content: buildSocraticPrompt(input) },
+    ],
+  };
+}
