@@ -1,4 +1,16 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
+
+// `vite preview` does not send the headers Vercel sends, so read the live policy.
+const contentSecurityPolicy: string = JSON.parse(
+  readFileSync("vercel.json", "utf8"),
+)
+  .headers.flatMap(
+    (rule: { headers: { key: string; value: string }[] }) => rule.headers,
+  )
+  .find(
+    (header: { key: string }) => header.key === "Content-Security-Policy",
+  ).value;
 
 async function seedAgent(page: import("@playwright/test").Page) {
   await page.addInitScript(() => {
@@ -88,6 +100,25 @@ test.describe("Security Trainer expanded flows", () => {
     await expect(
       page.getByRole("button", { name: /Deploy Patch/i }),
     ).toBeVisible();
+  });
+
+  test("lab code editor loads under the live security policy", async ({
+    page,
+  }) => {
+    await page.route("**/owasp-lab", async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        headers: {
+          ...response.headers(),
+          "content-security-policy": contentSecurityPolicy,
+        },
+      });
+    });
+    await openApp(page, "/modules/owasp-intro/owasp-lab");
+    const editor = page.locator(".monaco-editor").first();
+    await expect(editor).toBeVisible({ timeout: 20_000 });
+    await expect(editor).toContainText("TODO");
   });
 
   test("final exam start screen", async ({ page }) => {
