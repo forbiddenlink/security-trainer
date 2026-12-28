@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.2](https://github.com/forbiddenlink/security-trainer/compare/v1.6.1...v1.6.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **labs:** bundle the code editor so labs load on the live site ([#218](https://github.com/forbiddenlink/security-trainer/issues/218)) ([0fd0252](https://github.com/forbiddenlink/security-trainer/commit/0fd0252d5d503ed95f1f67a5c2be58b7a08fc248))
+
 ## [1.6.1](https://github.com/forbiddenlink/security-trainer/compare/v1.6.0...v1.6.1) (2026-12-26)
 
 
