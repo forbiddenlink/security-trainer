@@ -1,5 +1,14 @@
 import React from "react";
-import Editor, { type BeforeMount } from "@monaco-editor/react";
+import Editor, { type BeforeMount, loader } from "@monaco-editor/react";
+import * as monaco from "monaco-editor/esm/vs/editor/editor.api.js";
+import EditorWorker from "monaco-editor/esm/vs/editor/editor.worker.js?worker";
+import "monaco-editor/esm/vs/editor/editor.all.js";
+import "monaco-editor/esm/vs/basic-languages/javascript/javascript.contribution.js";
+
+// Bundle Monaco. The library's default fetches it from a CDN, which the
+// Content-Security-Policy in vercel.json blocks, so labs hang on "Loading...".
+self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
+loader.config({ monaco });
 
 // Editor stays dark in both app themes: it is the "instrument screen".
 const defineSignalTheme: BeforeMount = (monaco) => {

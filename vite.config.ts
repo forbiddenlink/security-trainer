@@ -14,11 +14,14 @@ export default defineConfig({
             return "lesson-content";
           }
 
+          // Monaco is about 930 kB gzipped. A named chunk also collects shared
+          // helpers, so index.html would preload it on every page. Let Rollup
+          // split it into the lab's own async chunk.
           if (
             id.includes("/node_modules/monaco-editor/") ||
             id.includes("/node_modules/@monaco-editor/")
           ) {
-            return "monaco-vendor";
+            return undefined;
           }
 
           if (id.includes("/node_modules/framer-motion/")) {
