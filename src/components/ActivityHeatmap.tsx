@@ -98,7 +98,12 @@ export const ActivityHeatmap: React.FC = () => {
         </span>
       </div>
 
-      <div className="overflow-x-auto">
+      <section
+        className="overflow-x-auto"
+        aria-label="Activity calendar"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboards need focus here to scroll the calendar sideways
+        tabIndex={0}
+      >
         <div style={{ minWidth: `${totalWeeks * 13 + 32}px` }}>
           {/* Month labels */}
           <div className="flex mb-1 ml-8">
@@ -148,10 +153,12 @@ export const ActivityHeatmap: React.FC = () => {
                   const isToday =
                     date === new Date().toISOString().split("T")[0];
                   return (
+                    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: dated cells are images with a label; blank cells are hidden and carry none
                     <div
-                      role="img"
+                      role={date ? "img" : undefined}
+                      aria-hidden={date ? undefined : true}
                       key={dIdx}
-                      title={date ?? ""}
+                      title={date ?? undefined}
                       className={[
                         "w-[10px] h-[10px] rounded-[2px] transition-colors",
                         date === null
@@ -189,7 +196,7 @@ export const ActivityHeatmap: React.FC = () => {
             <span className="text-[10px] text-muted-foreground">More</span>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

@@ -63,7 +63,7 @@ export const PathCard: React.FC<PathCardProps> = ({ path, index }) => {
     <article
       className={clsx(
         "mission-card ui-card relative flex flex-col p-6",
-        !isUnlocked && "opacity-60",
+        !isUnlocked && "border-dashed",
         isCompleted && "border-accent/60",
       )}
     >
@@ -84,7 +84,7 @@ export const PathCard: React.FC<PathCardProps> = ({ path, index }) => {
         </span>
       </div>
 
-      <h2 className="text-h3">{path.title}</h2>
+      <h2 className={clsx("text-h3", !isUnlocked && "text-muted-foreground")}>{path.title}</h2>
       <p className="mt-1 mb-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
         {path.codename}
       </p>

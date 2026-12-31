@@ -285,6 +285,7 @@ export const Header: React.FC<HeaderProps> = memo((props) => {
             <Button
               onClick={() => openAuthModal("login")}
               variant="outline"
+              aria-label="Sign in"
               className="h-10 [@media(pointer:coarse)]:h-11 whitespace-nowrap shrink-0"
             >
               <LogIn className="w-4 h-4" aria-hidden="true" />
