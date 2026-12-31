@@ -98,7 +98,12 @@ export const ActivityHeatmap: React.FC = () => {
         </span>
       </div>
 
-      <div className="overflow-x-auto">
+      <div
+        className="overflow-x-auto"
+        role="region"
+        aria-label="Activity calendar"
+        tabIndex={0}
+      >
         <div style={{ minWidth: `${totalWeeks * 13 + 32}px` }}>
           {/* Month labels */}
           <div className="flex mb-1 ml-8">
@@ -149,9 +154,10 @@ export const ActivityHeatmap: React.FC = () => {
                     date === new Date().toISOString().split("T")[0];
                   return (
                     <div
-                      role="img"
+                      role={date ? "img" : undefined}
+                      aria-hidden={date ? undefined : true}
                       key={dIdx}
-                      title={date ?? ""}
+                      title={date ?? undefined}
                       className={[
                         "w-[10px] h-[10px] rounded-[2px] transition-colors",
                         date === null

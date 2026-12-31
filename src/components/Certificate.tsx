@@ -41,7 +41,7 @@ export const Certificate: React.FC = () => {
         </button>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" role="region" aria-label="Certificate" tabIndex={0}>
         {/* The actual certificate area to capture */}
         <div
           ref={ref}

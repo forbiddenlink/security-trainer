@@ -131,7 +131,7 @@ describe("PathCard", () => {
       ).toBeInTheDocument();
     });
 
-    it("has reduced opacity when locked", () => {
+    it("marks a locked track without fading its text", () => {
       useGameStore.setState({
         completedModules: [],
         completedPaths: [],
@@ -139,11 +139,12 @@ describe("PathCard", () => {
         isPathUnlocked: vi.fn().mockReturnValue(false),
       });
       renderWithRouter(<PathCard path={mockLockedPath} index={0} />);
-      // The opacity-60 class is on the root motion.div element
       const cardContainer = screen
         .getByText("Advanced Threat Analysis")
         .closest(".ui-card");
-      expect(cardContainer).toHaveClass("opacity-60");
+      // Fading the whole card drops its text below 4.5:1 contrast.
+      expect(cardContainer).toHaveClass("border-dashed");
+      expect(cardContainer).not.toHaveClass("opacity-60");
     });
   });
 
