@@ -41,7 +41,12 @@ export const Certificate: React.FC = () => {
         </button>
       </div>
 
-      <div className="overflow-x-auto" role="region" aria-label="Certificate" tabIndex={0}>
+      <section
+        className="overflow-x-auto"
+        aria-label="Certificate"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboards need focus here to scroll the certificate sideways
+        tabIndex={0}
+      >
         {/* The actual certificate area to capture */}
         <div
           ref={ref}
@@ -175,7 +180,7 @@ export const Certificate: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };
