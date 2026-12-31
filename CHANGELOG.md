@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.3](https://github.com/forbiddenlink/security-trainer/compare/v1.6.2...v1.6.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **a11y:** name the sign-in button and let keyboards scroll wide areas ([#222](https://github.com/forbiddenlink/security-trainer/issues/222)) ([572ae14](https://github.com/forbiddenlink/security-trainer/commit/572ae1447e9458da1a35bbd5bf53a892e4e8941e))
+* make sidebar numbers readable in light mode ([#220](https://github.com/forbiddenlink/security-trainer/issues/220)) ([89d4410](https://github.com/forbiddenlink/security-trainer/commit/89d4410c2e637793241e78b73e49908ca95b0380))
+
 ## [1.6.2](https://github.com/forbiddenlink/security-trainer/compare/v1.6.1...v1.6.2) (2026-12-28)
 
 
