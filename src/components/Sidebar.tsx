@@ -133,7 +133,7 @@ export const Sidebar: React.FC<SidebarProps> = memo(({ onNavigate }) => {
                               "font-mono text-[10px] tabular-nums",
                               isActive
                                 ? "text-foreground"
-                                : "text-muted-foreground/70",
+                                : "text-muted-foreground",
                             )}
                             aria-hidden="true"
                           >
