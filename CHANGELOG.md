@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.4](https://github.com/forbiddenlink/security-trainer/compare/v1.6.3...v1.6.4) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** raise the minimatch security floor ([#223](https://github.com/forbiddenlink/security-trainer/issues/223)) ([864e11b](https://github.com/forbiddenlink/security-trainer/commit/864e11b45ae9be1c6a5d8f3ce8c36ce85d3d2004))
+
 ## [1.6.3](https://github.com/forbiddenlink/security-trainer/compare/v1.6.2...v1.6.3) (2026-12-31)
 
 
